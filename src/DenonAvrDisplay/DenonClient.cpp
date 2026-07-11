@@ -79,9 +79,10 @@ void DenonClient::processCommand() {
 // // }
 
 void DenonClient::sendKeepAlive(bool forceRefresh) {
-  if (isOn) {
+  if (isOn == 1) {
     if (forceRefresh || (millis() - prevKeepAliveTime > (1000 * 10))) {
       println("SYSDV?");
+      prevKeepAliveTime = millis();      
     }
     
     if (forceRefresh) {
@@ -92,11 +93,11 @@ void DenonClient::sendKeepAlive(bool forceRefresh) {
     }
   } else if (forceRefresh || (millis() - prevKeepAliveTime > (1000 * 10 * 6))) {
     println("PW?");
+    prevKeepAliveTime = millis();
   } else {
     return;
   }
 
-  prevKeepAliveTime = millis();
 }
 
 int DenonClient::tryConnect(IPAddress address) {
