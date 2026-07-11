@@ -81,7 +81,7 @@ void initDisplay() {
   mxconfig.clkphase = CLK_PHASE;
   display = new AvrMatrixDisplay(mxconfig);
   display->begin();
-  display->setRotation(2);
+  display->setRotation(0);
   display->setBrightness8(16);  //0-255
   display->fillScreen(0xFFFF);
   delay(1000);

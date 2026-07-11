@@ -79,18 +79,23 @@ void DenonClient::processCommand() {
 // // }
 
 void DenonClient::sendKeepAlive(bool forceRefresh) {
-  if (!forceRefresh && (millis() - prevKeepAliveTime < (1000 * 10))) {
-    return;
-  }
-
-  println("PW?");
-  if(isOn) {
+  if (isOn) {
+    if (forceRefresh || (millis() - prevKeepAliveTime > (1000 * 10))) {
+      println("SYSDV?");
+    }
+    
+    if (forceRefresh) {
       println("MU?");
       println("MV?");
       println("SI?");
       println("MS?");
-      println("SYSDV?");
+    }
+  } else if (forceRefresh || (millis() - prevKeepAliveTime > (1000 * 10 * 6))) {
+    println("PW?");
+  } else {
+    return;
   }
+
   prevKeepAliveTime = millis();
 }
 
@@ -158,7 +163,7 @@ bool DenonClient::processSysCommand() {
 
 bool DenonClient::processInputCommand() {
   int newInput;
-  if (strcmp(parameter, "GAME") == 0) {
+  if (strcmp(parameter, "GAME1") == 0) {
     newInput = LOGO_XBOX;
   } else if (strcmp(parameter, "AUX1") == 0) {
     newInput = LOGO_PLAYSTATION;

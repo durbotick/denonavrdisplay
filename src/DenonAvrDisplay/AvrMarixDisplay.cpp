@@ -106,7 +106,7 @@ void AvrMatrixDisplay::updateAudioMode(char audioMode[]) {
 
 void AvrMatrixDisplay::updateInput(int input) {
   currentInputLogo = input;
-  inputLogoAnimationFrame = 16;
+  inputLogoAnimationFrame = 0;
 }
 
 void AvrMatrixDisplay::updatePowerState(bool powerState) {
@@ -139,7 +139,7 @@ void AvrMatrixDisplay::resetProgressBar() {
 }
 
 void AvrMatrixDisplay::animateInput() {
-  if (inputLogoAnimationFrame <= 0) {
+  if (inputLogoAnimationFrame >= 16) {
     return;
   }
 
@@ -149,13 +149,13 @@ void AvrMatrixDisplay::animateInput() {
 
   prevInputLogoFrameTime = micros();
 
-  inputLogoAnimationFrame--;
+  inputLogoAnimationFrame++;
 
   if (currentInputLogo < 0 || currentInputLogo > LOGO_MAX_VALUE) {
     return;
   }
 
-  inputLogoCanvas->drawRGBBitmap(inputLogoAnimationFrame, 0, logo_bitmapArray[currentInputLogo], 16, 16);
+  inputLogoCanvas->drawRGBBitmap(inputLogoAnimationFrame - 16, 0, logo_bitmapArray[currentInputLogo], 16, 16);
   drawRGBBitmap(0, 0, inputLogoCanvas->getBuffer(), inputLogoCanvas->width(), inputLogoCanvas->height());
   lastChange = millis();
 }
